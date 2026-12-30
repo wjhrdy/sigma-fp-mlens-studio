@@ -16,21 +16,7 @@ DB_SRC = HERE / "lens_db.json"
 DEFAULT_OUT = HERE / "index.html"
 
 STARTER_KIT = [
-    {"code": 47, "make": "Thypoch",        "model": "Thypoch Simera 21mm F1.4 ASPH.",       "focal": "21.0", "fnum": "1.4"},
-    {"code": 51, "make": "Voigtlander",    "model": "Voigtlander Color-Skopar 21mm F4",     "focal": "21.0", "fnum": "4.0"},
-    {"code": 28, "make": "Thypoch",        "model": "Thypoch Simera 28mm F1.4 ASPH.",       "focal": "28.0", "fnum": "1.4"},
-    {"code": 26, "make": "Voigtlander",    "model": "Voigtlander APO-Lanthar 28mm F2",      "focal": "28.0", "fnum": "2.0"},
-    {"code": 29, "make": "Voigtlander",    "model": "Voigtlander Nokton Classic 35mm F1.4", "focal": "35.0", "fnum": "1.4"},
-    {"code": 30, "make": "Voigtlander",    "model": "Voigtlander APO-Lanthar 35mm F2",      "focal": "35.0", "fnum": "2.0"},
-    {"code": 6,  "make": "Mandler",        "model": "Mandler 35mm F2 7-Element",            "focal": "35.0", "fnum": "2.0"},
-    {"code": 43, "make": "Voigtlander",    "model": "Voigtlander Color-Skopar 35mm F2.5",   "focal": "35.0", "fnum": "2.5"},
-    {"code": 5,  "make": "Voigtlander",    "model": "Voigtlander Nokton Classic 40mm F1.4", "focal": "40.0", "fnum": "1.4"},
-    {"code": 31, "make": "7Artisans",      "model": "7Artisans 50mm F1.1",                  "focal": "50.0", "fnum": "1.1"},
-    {"code": 32, "make": "Voigtlander",    "model": "Voigtlander Nokton 50mm F1.5 II M.C",  "focal": "50.0", "fnum": "1.5"},
-    {"code": 41, "make": "Voigtlander",    "model": "Voigtlander APO-Lanthar 50mm F2",      "focal": "50.0", "fnum": "2.0"},
-    {"code": 33, "make": "Light Lens Lab", "model": "Light Lens Lab 50mm F2 Elcan",         "focal": "50.0", "fnum": "2.0"},
-    {"code": 34, "make": "Voigtlander",    "model": "Voigtlander Heliar 50mm F3.5",         "focal": "50.0", "fnum": "3.5"},
-    {"code": 35, "make": "Thypoch",        "model": "Thypoch Simera 75mm F1.4 ASPH.",       "focal": "75.0", "fnum": "1.4"},
+    {"code": 5, "make": "Voigtlander", "model": "Voigtlander Nokton Classic 40mm F1.4", "focal": "40.0", "fnum": "1.4"},
 ]
 
 HTML_TEMPLATE = r"""<!DOCTYPE html>
@@ -538,7 +524,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <button class="small" id="btnCloseKit">✕</button>
     </div>
     <div class="modal-body" style="display:flex; flex-direction:column; gap:10px;">
-      <button id="btnLoadStarter">Load 15-Lens Starter Kit (resets kit)</button>
+      <button id="btnLoadStarter">Load Default Example (Voigtlander 40mm F1.4)</button>
       <button id="btnStartEmpty">Start with Empty Kit</button>
       <button class="danger" id="btnClearChecks">Clear All Stamped Checkmarks</button>
     </div>
@@ -552,7 +538,7 @@ const STL_GZIP_B64 = "__STL_GZIP_B64__";
 
 const LEICA_BY_CODE = new Map(LENS_DB.leica_codes.map(c => [c.code, c]));
 const PROVEN36_CODES = LENS_DB.leica_codes.filter(c => c.proven36);
-const STORAGE_KEY = "fp_mlens_studio_v1";
+const STORAGE_KEY = "fp_mlens_studio_v2";
 const MLENS_MAX_BYTES = 8188;
 const RE_UINT = /^\d+$/;
 const RE_DEC = /^\d+(?:\.\d+)?$/;
@@ -609,7 +595,7 @@ function loadState() {
     }
   } catch (e) {}
   return {
-    kit: [],
+    kit: STARTER_KIT.map((x, i) => makeEntry(x, i)),
     idx: 0,
     orientation: "top",
     finish: "silver",
@@ -941,12 +927,12 @@ function render() {
       <div class="empty-stage">
         <h2 style="margin-top:0;">Build Your Custom M-Mount Kit</h2>
         <p style="color:var(--muted); max-width:500px; margin:8px auto 20px;">
-          Pick lenses from the built-in ${LENS_DB.lenses.length}-lens M-mount database, import an existing <code>\\fpSup\\MLENS.TXT</code> from your SD card, or load the 15-lens starter kit.
+          Pick lenses from the built-in ${LENS_DB.lenses.length}-lens M-mount database, import an existing <code>\\fpSup\\MLENS.TXT</code> from your SD card, or load the default example lens.
         </p>
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
           <button class="primary" id="emptyAdd">+ Add Lens from Database</button>
           <button id="emptyImport">Import MLENS.TXT</button>
-          <button id="emptyStarter">Load 15-Lens Starter Kit</button>
+          <button id="emptyStarter">Load Default Example (40mm F1.4)</button>
         </div>
       </div>`;
     document.getElementById("emptyAdd").onclick = () => openAddModal();
