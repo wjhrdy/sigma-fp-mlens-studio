@@ -2,7 +2,7 @@
 
 A self-contained, offline-capable browser app for mapping third-party Leica M-mount lenses to Leica 6-bit codes, generating/editing `MLENS.TXT` override files (for SIGMA fp + Leica M-Adapter L workflows), and guiding you step-by-step through physically marking each lens flange.
 
-**Live app (GitHub Pages):** https://wjhrdy.github.io/sigma-fp-mlens-studio/
+**Live app (GitHub Pages):** https://will.ly/sigma-fp-mlens-studio/
 
 ## Features
 
